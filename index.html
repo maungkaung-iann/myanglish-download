@@ -1181,42 +1181,18 @@ body { background: #fff; isolation: isolate; }
             <span class="hero-tag">Fast &amp; Easy</span>
         </div>
 
-        <div>
-            <label for="full-version">Original Full Version</label>
-            <select id="full-version">
-                <option value="v1.0.21">v1.0.21</option>
-                <option value="v1.0.22" disabled>v1.0.22 — မထုတ်ပြန်ရသေးပါ</option>
-            </select>
+        <div role="group" aria-label="Myanglish Windows downloads" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
+            <a class="primary-button" href="https://github.com/maungkaung-iann/myanglish-download/releases/tag/v1.0.20" aria-label="Full Version — v1.0.20 release details">Full Version</a>
+            <a class="primary-button" href="https://github.com/maungkaung-iann/myanglish-download/releases/download/v1.0.21/MyanglishInstaller.exe" aria-label="Download v1.0.21 for Windows">v1.0.21</a>
+            <a class="primary-button" href="https://github.com/maungkaung-iann/myanglish-download/releases/download/v1.0.22/MyanglishInstaller.exe" aria-label="Download v1.0.22 for Windows">v1.0.22</a>
         </div>
-        <a id="full-download" class="primary-button" href="https://github.com/maungkaung-iann/myanglish-download/releases/download/v1.0.21/MyanglishInstaller.exe">Download for Windows</a>
-        <script>
-        (() => {
-            const select = document.getElementById('full-version');
-            const button = document.getElementById('full-download');
-            const urls = new Map([['v1.0.21', button.href]]);
-            select.addEventListener('change', () => {
-                if (!urls.has(select.value)) select.value = 'v1.0.21';
-                button.href = urls.get(select.value);
-            });
-            const expected = 'https://github.com/maungkaung-iann/myanglish-download/releases/download/v1.0.22/MyanglishInstaller.exe';
-            fetch('https://api.github.com/repos/maungkaung-iann/myanglish-download/releases/tags/v1.0.22')
-                .then(r => r.ok ? r.json() : null)
-                .then(r => {
-                    if (!r || r.tag_name !== 'v1.0.22' || r.draft || r.prerelease ||
-                        !r.assets.some(a => a.state === 'uploaded' && a.size > 0 && a.browser_download_url === expected)) return;
-                    urls.set('v1.0.22', expected);
-                    select.options[1].textContent = 'v1.0.22';
-                    select.options[1].disabled = false;
-                }).catch(() => {});
-        })();
-        </script>
 
         <div class="hero-donate">
             <a href="https://ko-fi.com/myanglish" target="_blank" rel="noopener noreferrer" aria-label="Donate to Myanglish on Ko-fi (opens in a new tab)">Donate ↗</a>
         </div>
 
         <div class="release-meta">
-            Windows 11 · x64 · Version 1.0.21 · Free · Release
+            Windows 11 · x64 · Free
         </div>
 
     </div>
